@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">{{ self.base.t("home.eyebrow") }}</p>
+    <h1>{{ self.base.t("home.title") }}</h1>
+    <p class="lede">{{ self.base.t("home.description") }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/{{ self.base.lang.code }}/check">{{ self.base.t("home.ctaCheck") }}</a>
+      <a class="btn btn-secondary" href="/{{ self.base.lang.code }}/deadlines">{{ self.base.t("home.ctaDeadlines") }}</a>
+    </div>
+  </div>
+
+  <aside class="hero-card">
+    <p class="hero-card-title">{{ self.base.t("home.hotlineTitle") }}</p>
+    <p class="hero-card-desc">{{ self.base.t("home.hotlineDesc") }}</p>
+    <div class="hotline-list">
+      <a class="hotline" href="tel:1345">
+        <span>{{ self.base.t("home.hotlineImmigration") }}</span>
+        <strong>1345</strong>
+      </a>
+      <a class="hotline" href="tel:1350">
+        <span>{{ self.base.t("home.hotlineLabor") }}</span>
+        <strong>1350</strong>
+      </a>
+    </div>
+  </aside>
+</section>
+
+<section class="section" aria-labelledby="modules-title">
+  <h2 class="section-title" id="modules-title">{{ self.base.t("home.modulesTitle") }}</h2>
+  <div class="module-grid">
+    {% for module in modules %}
+    <article class="card module-card">
+      <span class="module-index" aria-hidden="true">{{ module.index }}</span>
+      <h3>{{ module.title }}</h3>
+      <p>{{ module.description }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

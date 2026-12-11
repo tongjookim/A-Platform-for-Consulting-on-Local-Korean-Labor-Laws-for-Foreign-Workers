@@ -1,0 +1,109 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ self.base.t("check.title") }} · {{ self.base.t("meta.title") }}{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <h1>{{ self.base.t("check.title") }}</h1>
+  <p>{{ self.base.t("check.subtitle") }}</p>
+</header>
+
+{% for message in api_errors %}
+<div class="alert alert-error" role="alert">
+  <p class="alert-title">{{ self.base.t("common.errorTitle") }}</p>
+  <p>{{ message }}</p>
+</div>
+{% endfor %}
+
+{% if has_data %}
+<div class="split">
+  <form class="card form" method="post" action="/{{ self.base.lang.code }}/check" data-lock>
+    <div class="field">
+      <label class="label" for="visa">{{ self.base.t("check.visa") }}</label>
+      <select class="input" id="visa" name="visa_code">
+        {% for item in visas %}
+        <option value="{{ item.code }}"{% if item.selected %} selected{% endif %}>{{ item.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="label" for="industry">{{ self.base.t("check.industry") }}</label>
+      <select class="input" id="industry" name="industry_code">
+        {% for item in industries %}
+        <option value="{{ item.code }}"{% if item.selected %} selected{% endif %}>{{ item.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <fieldset class="field">
+      <legend class="label">{{ self.base.t("check.employmentType") }}</legend>
+      <div class="segmented">
+        <label class="seg{% if is_full_time %} is-checked{% endif %}">
+          <input type="radio" name="employment_type" value="full_time"{% if is_full_time %} checked{% endif %} />
+          <span>{{ self.base.t("check.fullTime") }}</span>
+        </label>
+        <label class="seg{% if is_part_time %} is-checked{% endif %}">
+          <input type="radio" name="employment_type" value="part_time"{% if is_part_time %} checked{% endif %} />
+          <span>{{ self.base.t("check.partTime") }}</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label class="label" for="weekly_hours">{{ self.base.t("check.weeklyHours") }}</label>
+      <input class="input" id="weekly_hours" name="weekly_hours" type="number" min="1" max="80" step="1" value="{{ weekly_hours }}" />
+      <p class="hint">{{ self.base.t("check.weeklyHoursHint") }}</p>
+    </div>
+
+    <button class="btn btn-primary btn-block" type="submit" data-loading="{{ self.base.t("common.loading") }}">{{ self.base.t("check.run") }}</button>
+  </form>
+
+  <section class="stack" aria-live="polite">
+    {% for message in errors %}
+    <div class="alert alert-error" role="alert">{{ message }}</div>
+    {% endfor %}
+
+    {% if results.is_empty() && errors.is_empty() %}
+    <div class="placeholder">{{ self.base.t("check.hint") }}</div>
+    {% endif %}
+
+    {% for result in results %}
+    <article class="card">
+      <div class="row row-between">
+        <h2 class="card-title">{{ self.base.t("check.resultTitle") }}</h2>
+        <span class="{{ result.decision_class }}">{{ result.decision_label }}</span>
+      </div>
+
+      <p class="muted"><span class="mono strong">{{ result.visa_code }}</span> · {{ result.industry_name }}</p>
+
+      <h3 class="subhead">{{ self.base.t("check.reasons") }}</h3>
+      <ul class="bullets">
+        {% for reason in result.reasons %}
+        <li>{{ reason }}</li>
+        {% endfor %}
+      </ul>
+
+      {% if !result.actions.is_empty() %}
+      <h3 class="subhead">{{ self.base.t("check.actions") }}</h3>
+      <ul class="bullets bullets-warn">
+        {% for action in result.actions %}
+        <li>{{ action }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <div class="chips">
+        <span class="chip">{{ self.base.t("common.packVersion") }} {{ result.pack_version }}</span>
+        <span class="chip">{{ self.base.t("common.lastVerified") }} {{ result.last_verified }}</span>
+      </div>
+
+      <p class="fineprint">{{ result.disclaimer }}</p>
+    </article>
+    {% endfor %}
+  </section>
+</div>
+
+<p class="fineprint">{{ self.base.t("check.hint") }}</p>
+{% endif %}
+{% endblock %}

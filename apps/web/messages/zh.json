@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "home": "首页",
+    "visa": "居留资格",
+    "check": "就业查询",
+    "deadlines": "日程计算",
+    "consult": "咨询"
+  },
+  "common": {
+    "language": "语言",
+    "loading": "加载中…",
+    "errorTitle": "出现问题",
+    "apiError": "无法连接 API 服务器。请确认已运行 `npm run dev:api`。",
+    "disclaimer": "本服务仅提供信息和程序指引，不代替法律判断或行政处分。最终许可由主管机关决定。",
+    "formError": "请检查输入内容。"
+  },
+  "home": {
+    "eyebrow": "外国劳动者与雇主支持",
+    "title": "居留与劳务信息，一处查询",
+    "description": "查询各居留资格可从事的行业，计算延长与申报期限，并连接官方多语言咨询窗口。",
+    "ctaCheck": "查询就业可能性",
+    "ctaDeadlines": "计算延长·申报日程"
+  },
+  "consult": {
+    "title": "多语言劳务咨询"
+  },
+  "footer": {
+    "note": "提供信息的指引工具。"
+  }
+}

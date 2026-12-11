@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "2026.12.1",
+  "effectiveFrom": "2025-01-01",
+  "lastVerifiedAt": "2026-12-11",
+  "reviewDueAt": "2027-03-31",
+  "visa": {
+    "code": "F-4",
+    "category": "거주",
+    "names": { "ko": "재외동포", "en": "Overseas Korean" },
+    "summary": {
+      "ko": "외국 국적을 가진 재외동포에게 부여되는 자격으로, 일부 제한 직종을 제외하고 취업할 수 있습니다.",
+      "en": "A status for overseas Koreans with foreign nationality, allowing employment except for certain restricted occupations."
+    },
+    "partTimeAllowed": true,
+    "partTimeRequiresPermit": false,
+    "maxWeeklyHours": 52,
+    "industryPolicy": {
+      "defaultStatus": "allowed",
+      "rules": [
+        { "code": "A18", "status": "restricted", "note": { "ko": "공공행정·국방 분야는 취업이 제한됩니다.", "en": "Public administration and defense are restricted." } },
+        { "code": "A10", "status": "conditional", "note": { "ko": "전문직은 해당 자격·면허가 필요합니다.", "en": "Professional roles require relevant qualifications or licenses." } },
+        { "code": "A20", "status": "conditional" }
+      ]
+    },
+    "conditions": [
+      { "ko": "재외동포 자격 요건과 체류기간 연장 요건을 유지해야 합니다.", "en": "Maintain the eligibility and extension requirements for overseas Koreans." },
+      { "ko": "법령상 취업 제한 직종(예: 일부 공공 분야)을 확인하세요.", "en": "Check restricted occupations under law, such as certain public sector roles." }
+    ],
+    "sources": [
+      { "title": "하이코리아", "url": "https://www.hikorea.go.kr", "checkedAt": "2026-12-11" },
+      { "title": "국가법령정보센터 - 재외동포의 출입국과 법적 지위에 관한 법률", "url": "https://www.law.go.kr", "checkedAt": "2026-12-11" }
+    ]
+  }
+}

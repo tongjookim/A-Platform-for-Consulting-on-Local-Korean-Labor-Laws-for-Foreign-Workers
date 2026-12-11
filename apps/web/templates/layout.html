@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{ self.base.lang.code }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}{{ self.base.t("meta.title") }}{% endblock %}</title>
+  <meta name="description" content="{{ self.base.t("meta.description") }}" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/{{ self.base.lang.code }}">
+        <span class="brand-mark" aria-hidden="true">V+</span>
+        <span class="brand-text">
+          <strong>{{ self.base.t("nav.brand") }}</strong>
+          <small>1345 · 1350</small>
+        </span>
+      </a>
+
+      <div class="header-nav">
+        <nav class="main-nav" aria-label="Main">
+          <a class="{% if self.base.active == "home" %}nav-link is-active{% else %}nav-link{% endif %}" href="/{{ self.base.lang.code }}">{{ self.base.t("nav.home") }}</a>
+          <a class="{% if self.base.active == "visa" %}nav-link is-active{% else %}nav-link{% endif %}" href="/{{ self.base.lang.code }}/visa">{{ self.base.t("nav.visa") }}</a>
+          <a class="{% if self.base.active == "check" %}nav-link is-active{% else %}nav-link{% endif %}" href="/{{ self.base.lang.code }}/check">{{ self.base.t("nav.check") }}</a>
+          <a class="{% if self.base.active == "deadlines" %}nav-link is-active{% else %}nav-link{% endif %}" href="/{{ self.base.lang.code }}/deadlines">{{ self.base.t("nav.deadlines") }}</a>
+          <a class="{% if self.base.active == "consult" %}nav-link is-active{% else %}nav-link{% endif %}" href="/{{ self.base.lang.code }}/consult">{{ self.base.t("nav.consult") }}</a>
+        </nav>
+
+        <select class="lang-select" aria-label="{{ self.base.t("common.language") }}" onchange="if (this.value) { window.location.href = this.value; }">
+          {% for item in self.base.languages %}
+          <option value="{{ item.href }}"{% if item.active %} selected{% endif %}>{{ item.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">{{ self.base.t("common.disclaimer") }}</p>
+      <div class="footer-links">
+        <span>{{ self.base.t("footer.note") }}</span>
+        <a href="https://www.hikorea.go.kr" target="_blank" rel="noreferrer noopener">Hi Korea</a>
+        <a href="https://www.moel.go.kr" target="_blank" rel="noreferrer noopener">MOEL</a>
+        <a href="https://www.law.go.kr" target="_blank" rel="noreferrer noopener">law.go.kr</a>
+        <span class="footer-copy">© 2026 visa-labor-app</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

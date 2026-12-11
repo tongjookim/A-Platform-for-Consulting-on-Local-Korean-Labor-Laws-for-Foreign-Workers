@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "2026.12.1",
+  "effectiveFrom": "2025-01-01",
+  "lastVerifiedAt": "2026-12-11",
+  "extensionWindowMonthsBefore": 4,
+  "closingSoonDays": 30,
+  "urgentDays": 7,
+  "employmentChangeReportDays": 15,
+  "note": "연장 신청 가능 시기와 신고 기한은 대표적인 제도 기준을 반영한 예시 값입니다. 실제 기한은 체류자격, 관할 기관, 개별 고시에 따라 달라질 수 있으므로 반드시 하이코리아·1345·1350에서 최종 확인하세요."
+}

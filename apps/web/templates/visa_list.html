@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ self.base.t("visa.title") }} · {{ self.base.t("meta.title") }}{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <h1>{{ self.base.t("visa.title") }}</h1>
+  <p>{{ self.base.t("visa.subtitle") }}</p>
+</header>
+
+<div class="card-grid">
+  {% for card in cards %}
+  <a class="card visa-card" href="{{ card.href }}">
+    <div class="row wrap">
+      <span class="code-chip">{{ card.code }}</span>
+      <span class="chip">{{ card.category }}</span>
+      <span class="chip">{{ card.part_time }}</span>
+    </div>
+    <h2>{{ card.name }}</h2>
+    <p class="muted clamp">{{ card.summary }}</p>
+    <p class="counts">{{ card.counts }}</p>
+    <span class="link-arrow">{{ self.base.t("common.viewDetail") }} →</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

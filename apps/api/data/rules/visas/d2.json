@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "2026.12.1",
+  "effectiveFrom": "2025-01-01",
+  "lastVerifiedAt": "2026-12-11",
+  "reviewDueAt": "2027-03-31",
+  "visa": {
+    "code": "D-2",
+    "category": "유학",
+    "names": { "ko": "유학", "en": "Student" },
+    "summary": {
+      "ko": "국내 교육기관에서 학위 과정을 이수하는 유학생 자격입니다. 원칙적으로 취업할 수 없고, 시간제 취업은 사전 허가가 필요합니다.",
+      "en": "A student status for degree programs in Korea. Employment is not allowed in principle, and part-time work requires prior permission."
+    },
+    "partTimeAllowed": true,
+    "partTimeRequiresPermit": true,
+    "maxWeeklyHours": 20,
+    "industryPolicy": {
+      "defaultStatus": "restricted",
+      "rules": [
+        { "code": "A05", "status": "conditional", "note": { "ko": "시간제 취업 허가를 받은 경우에 한해 가능합니다.", "en": "Allowed only with a part-time work permit." } },
+        { "code": "A06", "status": "conditional" },
+        { "code": "A11", "status": "conditional" },
+        { "code": "A09", "status": "conditional" },
+        { "code": "A15", "status": "conditional" }
+      ]
+    },
+    "conditions": [
+      { "ko": "시간제 취업 허가를 사전에 받아야 합니다.", "en": "Obtain a part-time work permit in advance." },
+      { "ko": "어학 요건·성적 요건 등 시간제 취업 허가 요건을 충족해야 합니다.", "en": "Meet the requirements for a part-time permit, such as language proficiency and grades." },
+      { "ko": "허용 근로시간(예: 주당 20시간)을 초과할 수 없습니다.", "en": "Do not exceed the permitted hours, such as 20 hours per week." },
+      { "ko": "제조업·건설업 등 일부 업종은 취업이 제한됩니다.", "en": "Some industries, such as manufacturing and construction, are restricted." }
+    ],
+    "sources": [
+      { "title": "하이코리아", "url": "https://www.hikorea.go.kr", "checkedAt": "2026-12-11" },
+      { "title": "법무부 출입국·외국인정책본부", "url": "https://www.immigration.go.kr", "checkedAt": "2026-12-11" }
+    ]
+  }
+}

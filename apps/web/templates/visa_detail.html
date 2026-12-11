@@ -1,0 +1,87 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ visa.code }} · {{ self.base.t("visa.title") }}{% endblock %}
+
+{% block content %}
+<section class="stack-lg">
+  <div>
+    <a class="back-link" href="/{{ self.base.lang.code }}/visa">← {{ self.base.t("common.back") }}</a>
+    <div class="row wrap mt-3">
+      <span class="code-chip">{{ visa.code }}</span>
+      <span class="chip">{{ visa.category }}</span>
+      <span class="chip">{{ self.base.t("common.packVersion") }} {{ visa.pack_version }}</span>
+      <span class="chip">{{ self.base.t("common.lastVerified") }} {{ visa.last_verified }}</span>
+    </div>
+    <h1 class="mt-3">{{ visa.name }}</h1>
+    <p class="lede">{{ visa.summary }}</p>
+  </div>
+
+  <div class="stat-grid">
+    <div class="card">
+      <span class="stat-label">{{ self.base.t("visa.partTime") }}</span>
+      <span class="stat-value">{{ visa.part_time }}</span>
+      {% if !visa.permit_note.is_empty() %}<span class="stat-note">{{ visa.permit_note }}</span>{% endif %}
+    </div>
+    <div class="card">
+      <span class="stat-label">{{ self.base.t("visa.maxWeeklyHours") }}</span>
+      <span class="stat-value">{{ visa.max_hours }}</span>
+    </div>
+  </div>
+
+  {% if !visa.conditions.is_empty() %}
+  <section aria-labelledby="conditions">
+    <h2 class="section-title" id="conditions">{{ self.base.t("visa.conditions") }}</h2>
+    <ul class="condition-list">
+      {% for condition in visa.conditions %}
+      <li>{{ condition }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section aria-labelledby="industry-table">
+    <h2 class="section-title" id="industry-table">{{ self.base.t("visa.industryTable") }}</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">{{ self.base.t("visa.industry") }}</th>
+            <th scope="col">{{ self.base.t("visa.status") }}</th>
+            <th scope="col">{{ self.base.t("visa.note") }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rule in visa.rows %}
+          <tr>
+            <td class="cell-name">
+              {{ rule.name }}
+              <span class="mono muted">{{ rule.code }}</span>
+            </td>
+            <td><span class="{{ rule.status_class }}">{{ rule.status_label }}</span></td>
+            <td class="muted">{{ rule.note }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="sources">
+    <h2 class="section-title" id="sources">{{ self.base.t("common.sources") }}</h2>
+    <ul class="source-list">
+      {% for source in visa.sources %}
+      <li>
+        <a href="{{ source.url }}" target="_blank" rel="noreferrer noopener">{{ source.title }}</a>
+        {% if !source.checked.is_empty() %}<span class="fineprint">{{ self.base.t("common.lastVerified") }} {{ source.checked }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <p class="disclaimer">{{ visa.disclaimer }}</p>
+
+  <div>
+    <a class="btn btn-primary" href="{{ visa.check_href }}">{{ self.base.t("visa.checkCta") }}</a>
+  </div>
+</section>
+{% endblock %}

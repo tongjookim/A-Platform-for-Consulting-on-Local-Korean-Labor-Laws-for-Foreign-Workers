@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "home": "Bosh sahifa",
+    "visa": "Viza maqomi",
+    "check": "Ishni tekshirish",
+    "deadlines": "Muddatni hisoblash",
+    "consult": "Maslahat"
+  },
+  "common": {
+    "language": "Til",
+    "loading": "Yuklanmoqda…",
+    "errorTitle": "Xatolik yuz berdi",
+    "apiError": "API serverga ulanib bo‘lmadi. `npm run dev:api` ishga tushirilganini tekshiring.",
+    "disclaimer": "Bu xizmat faqat ma’lumot va jarayon bo‘yicha yo‘riqnoma beradi. Yuridik xulosa yoki ma’muriy qaror o‘rnini bosmaydi. Yakuniy qarorni vakolatli organlar qabul qiladi.",
+    "formError": "Kiritilgan ma’lumotlarni tekshiring."
+  },
+  "home": {
+    "eyebrow": "Chet ellik ishchilar va ish beruvchilar uchun yordam",
+    "title": "Yashash va mehnat ma’lumotlari bir joyda",
+    "description": "Viza maqomi bo‘yicha ruxsat etilgan sohalarni tekshiring, uzaytirish va xabar berish muddatlarini hisoblang, rasmiy ko‘p tilli maslahatga murojaat qiling.",
+    "ctaCheck": "Ishlash imkoniyatini tekshirish",
+    "ctaDeadlines": "Uzaytirish muddatini hisoblash"
+  },
+  "consult": {
+    "title": "Ko‘p tilli mehnat maslahati"
+  },
+  "footer": {
+    "note": "Ma’lumot beruvchi yo‘riqnoma vositasi."
+  }
+}

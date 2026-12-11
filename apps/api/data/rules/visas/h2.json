@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "2026.12.1",
+  "effectiveFrom": "2025-01-01",
+  "lastVerifiedAt": "2026-12-11",
+  "reviewDueAt": "2027-03-31",
+  "visa": {
+    "code": "H-2",
+    "category": "취업",
+    "names": { "ko": "방문취업", "en": "Working Visit" },
+    "summary": {
+      "ko": "재외동포 중 일정 요건을 갖춘 사람에게 부여되며, 허용된 업종 범위에서 취업할 수 있습니다.",
+      "en": "A status for eligible overseas Koreans, allowing employment within permitted industries."
+    },
+    "partTimeAllowed": false,
+    "partTimeRequiresPermit": false,
+    "maxWeeklyHours": 52,
+    "industryPolicy": {
+      "defaultStatus": "restricted",
+      "rules": [
+        { "code": "A01", "status": "allowed" },
+        { "code": "A02", "status": "allowed" },
+        { "code": "A03", "status": "allowed" },
+        { "code": "A04", "status": "allowed" },
+        { "code": "A05", "status": "conditional", "note": { "ko": "음식점·서비스 업종은 허용 업종 고시를 확인해야 합니다.", "en": "For food service, check the permitted industry notice." } },
+        { "code": "A07", "status": "conditional" },
+        { "code": "A06", "status": "conditional" }
+      ]
+    },
+    "conditions": [
+      { "ko": "허용 업종 범위 내에서만 취업할 수 있습니다.", "en": "Work only within the permitted industries." },
+      { "ko": "취업 가능 업종은 고시 개정으로 변동될 수 있습니다.", "en": "Permitted industries can change when notices are revised." },
+      { "ko": "시간제 취업 가능 여부는 별도로 확인하세요.", "en": "Check separately whether part-time work is allowed." }
+    ],
+    "sources": [
+      { "title": "하이코리아", "url": "https://www.hikorea.go.kr", "checkedAt": "2026-12-11" },
+      { "title": "법무부 출입국·외국인정책본부", "url": "https://www.immigration.go.kr", "checkedAt": "2026-12-11" }
+    ]
+  }
+}

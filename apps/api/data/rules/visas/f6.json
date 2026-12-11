@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "2026.12.1",
+  "effectiveFrom": "2025-01-01",
+  "lastVerifiedAt": "2026-12-11",
+  "reviewDueAt": "2027-03-31",
+  "visa": {
+    "code": "F-6",
+    "category": "거주",
+    "names": { "ko": "결혼이민", "en": "Marriage Migrant" },
+    "summary": {
+      "ko": "대한민국 국민과 혼인한 외국인에게 부여되는 자격으로, 법령상 제한 직종을 제외하고 취업할 수 있습니다.",
+      "en": "A status for foreign nationals married to Korean citizens, allowing employment except for restricted occupations."
+    },
+    "partTimeAllowed": true,
+    "partTimeRequiresPermit": false,
+    "maxWeeklyHours": 52,
+    "industryPolicy": {
+      "defaultStatus": "allowed",
+      "rules": [
+        { "code": "A18", "status": "restricted", "note": { "ko": "공공행정·국방 분야는 제한됩니다.", "en": "Public administration and defense are restricted." } }
+      ]
+    },
+    "conditions": [
+      { "ko": "혼인 관계와 체류기간 연장 요건을 유지해야 합니다.", "en": "Maintain the marriage relationship and extension requirements." },
+      { "ko": "이혼·별거 등 신분 변동 시 체류자격에 영향이 있을 수 있으니 전문 상담을 받으세요.", "en": "Changes such as divorce or separation may affect your status; seek expert counseling." }
+    ],
+    "sources": [
+      { "title": "하이코리아", "url": "https://www.hikorea.go.kr", "checkedAt": "2026-12-11" },
+      { "title": "다누리 콜센터(가족센터)", "url": "https://www.liveinkorea.kr", "checkedAt": "2026-12-11" }
+    ]
+  }
+}

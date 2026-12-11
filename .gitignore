@@ -1,0 +1,44 @@
+# local toolchain (portable node)
+.tools/
+
+# dependencies
+node_modules/
+.pnpm-store/
+
+# rust
+target/
+**/target/
+*.pdb
+
+# next.js (레거시 산출물 정리용)
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# local data / secrets
+.env
+.env.local
+.env.*.local
+*.db
+*.db-journal
+apps/api/data/app.db
+
+# logs / os
+*.log
+.DS_Store
+Thumbs.db
+
+# editors
+.idea/
+.vscode/*
+!.vscode/extensions.json

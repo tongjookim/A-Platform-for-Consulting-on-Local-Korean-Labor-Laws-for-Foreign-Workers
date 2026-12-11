@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "home": "Beranda",
+    "visa": "Status visa",
+    "check": "Cek kerja",
+    "deadlines": "Hitung tenggat",
+    "consult": "Konsultasi"
+  },
+  "common": {
+    "language": "Bahasa",
+    "loading": "Memuat…",
+    "errorTitle": "Terjadi masalah",
+    "apiError": "Tidak dapat terhubung ke server API. Pastikan sudah dijalankan dengan `npm run dev:api`.",
+    "disclaimer": "Layanan ini hanya memberikan informasi dan panduan prosedur, bukan pengganti nasihat hukum atau keputusan administratif. Keputusan akhir ada pada instansi berwenang.",
+    "formError": "Periksa kembali data yang Anda masukkan."
+  },
+  "home": {
+    "eyebrow": "Dukungan untuk pekerja asing dan pemberi kerja",
+    "title": "Informasi izin tinggal dan ketenagakerjaan di satu tempat",
+    "description": "Periksa industri yang diizinkan menurut status visa, hitung tenggat perpanjangan dan pelaporan, serta hubungi konsultasi multibahasa resmi.",
+    "ctaCheck": "Cek kelayakan kerja",
+    "ctaDeadlines": "Hitung tenggat perpanjangan"
+  },
+  "consult": {
+    "title": "Konsultasi ketenagakerjaan multibahasa"
+  },
+  "footer": {
+    "note": "Alat panduan yang bersifat informatif."
+  }
+}

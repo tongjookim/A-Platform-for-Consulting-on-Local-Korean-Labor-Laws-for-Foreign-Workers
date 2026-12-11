@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "2026.12.1",
+  "effectiveFrom": "2025-01-01",
+  "lastVerifiedAt": "2026-12-11",
+  "reviewDueAt": "2027-03-31",
+  "visa": {
+    "code": "E-7",
+    "category": "취업",
+    "names": { "ko": "특정활동", "en": "Professionally Employed" },
+    "summary": {
+      "ko": "법무부 장관이 지정한 전문 직종에 취업하는 체류자격입니다. 허가된 직종과 사업장 범위에서만 활동할 수 있습니다.",
+      "en": "A status for professionally employed workers in designated occupations. Work is limited to the authorized occupation and employer."
+    },
+    "partTimeAllowed": true,
+    "partTimeRequiresPermit": true,
+    "maxWeeklyHours": 52,
+    "industryPolicy": {
+      "defaultStatus": "restricted",
+      "rules": [
+        { "code": "A09", "status": "allowed" },
+        { "code": "A10", "status": "allowed" },
+        { "code": "A17", "status": "allowed" },
+        { "code": "A11", "status": "conditional", "note": { "ko": "허가된 직종 코드와 자격 요건을 충족해야 합니다.", "en": "The authorized occupation code and qualification requirements must be met." } },
+        { "code": "A12", "status": "conditional", "note": { "ko": "의료·보건 직종은 별도 면허와 허가가 필요합니다.", "en": "Health occupations require separate licenses and permits." } },
+        { "code": "A13", "status": "conditional", "note": { "ko": "금융·보험 전문직은 허가된 직종에 한해 가능합니다.", "en": "Finance roles are allowed only for authorized occupation codes." } },
+        { "code": "A16", "status": "conditional" },
+        { "code": "A08", "status": "conditional" }
+      ]
+    },
+    "conditions": [
+      { "ko": "체류자격 부여 시 허가된 직종·사업장에서만 근무해야 합니다.", "en": "Work only in the occupation and workplace authorized for your status." },
+      { "ko": "다른 사업장에서 추가 활동 시 체류자격 외 활동허가가 필요합니다.", "en": "Additional work elsewhere requires a permit for activities outside your status." },
+      { "ko": "고용주 변경 시 취업정보 변경신고 등 행정 절차를 확인하세요.", "en": "Check reporting duties when changing employers." }
+    ],
+    "sources": [
+      { "title": "하이코리아", "url": "https://www.hikorea.go.kr", "checkedAt": "2026-12-11" },
+      { "title": "법무부 출입국·외국인정책본부", "url": "https://www.immigration.go.kr", "checkedAt": "2026-12-11" },
+      { "title": "국가법령정보센터 - 출입국관리법", "url": "https://www.law.go.kr", "checkedAt": "2026-12-11" }
+    ]
+  }
+}

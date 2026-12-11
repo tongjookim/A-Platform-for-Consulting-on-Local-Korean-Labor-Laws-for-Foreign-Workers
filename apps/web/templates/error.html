@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="error-page">
+  <p class="eyebrow">404</p>
+  <h1>{{ heading }}</h1>
+  <p class="muted">{{ message }}</p>
+  {% if !hint.is_empty() %}<p class="fineprint mono">{{ hint }}</p>{% endif %}
+  <a class="btn btn-secondary" href="/{{ self.base.lang.code }}">{{ self.base.t("nav.home") }}</a>
+</div>
+{% endblock %}

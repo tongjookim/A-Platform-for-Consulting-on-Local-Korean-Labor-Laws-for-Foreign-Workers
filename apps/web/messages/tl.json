@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "home": "Home",
+    "visa": "Uri ng visa",
+    "check": "Tingnan ang trabaho",
+    "deadlines": "Kalkulahin ang petsa",
+    "consult": "Konsultasyon"
+  },
+  "common": {
+    "language": "Wika",
+    "loading": "Naglo-load…",
+    "errorTitle": "May naganap na problema",
+    "apiError": "Hindi maabot ang API server. Tiyaking tumatakbo ito gamit ang `npm run dev:api`.",
+    "disclaimer": "Impormasyon at gabay sa proseso lamang ang serbisyong ito. Hindi ito kapalit ng legal na payo o desisyong administratibo. Ang mga awtoridad ang may huling desisyon.",
+    "formError": "Pakisuri ang iyong impormasyon."
+  },
+  "home": {
+    "eyebrow": "Suporta para sa mga dayuhang manggagawa at employer",
+    "title": "Impormasyon sa pananatili at trabaho sa isang lugar",
+    "description": "Tingnan ang pinapayagang industriya ayon sa visa, kalkulahin ang deadline ng extension at report, at kumonekta sa opisyal na multilingual na konsultasyon.",
+    "ctaCheck": "Tingnan kung puwedeng magtrabaho",
+    "ctaDeadlines": "Kalkulahin ang deadline"
+  },
+  "consult": {
+    "title": "Multilingual na konsultasyon sa trabaho"
+  },
+  "footer": {
+    "note": "Kasangkapan para sa impormasyon."
+  }
+}

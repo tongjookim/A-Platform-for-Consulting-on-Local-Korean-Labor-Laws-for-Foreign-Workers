@@ -1,0 +1,34 @@
+# 로컬 개발용 선택 인프라입니다. 기본 개발은 SQLite만으로 동작합니다.
+# 사용법: docker compose --profile infra up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["infra"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: visa_labor
+      POSTGRES_USER: visa_labor
+      POSTGRES_PASSWORD: visa_labor_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U visa_labor -d visa_labor"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["infra"]
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+
+volumes:
+  pgdata:
+  redisdata:

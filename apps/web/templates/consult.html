@@ -1,0 +1,109 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ self.base.t("consult.title") }} · {{ self.base.t("meta.title") }}{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <h1>{{ self.base.t("consult.title") }}</h1>
+  <p>{{ self.base.t("consult.subtitle") }}</p>
+</header>
+
+<div class="split split-wide">
+  <form class="card form" method="post" action="/{{ self.base.lang.code }}/consult" data-lock>
+    <h2 class="card-title">{{ self.base.t("consult.formTitle") }}</h2>
+
+    {% for id in created_ids %}
+    <div class="alert alert-success" role="status">
+      <p class="alert-title">{{ self.base.t("consult.created") }}</p>
+      <p>{{ self.base.t("consult.createdId") }}: <span class="mono strong">{{ id }}</span></p>
+    </div>
+    {% endfor %}
+
+    {% for message in errors %}
+    <div class="alert alert-error" role="alert">{{ message }}</div>
+    {% endfor %}
+
+    <div class="form-grid">
+      <div class="field">
+        <label class="label" for="category">{{ self.base.t("consult.category") }}</label>
+        <select class="input" id="category" name="category">
+          {% for item in categories %}
+          <option value="{{ item.code }}"{% if item.selected %} selected{% endif %}>{{ item.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="label" for="visa_code">{{ self.base.t("consult.visaOptional") }} <span class="optional">({{ self.base.t("common.optional") }})</span></label>
+        <select class="input" id="visa_code" name="visa_code">
+          <option value="">—</option>
+          {% for item in visas %}
+          <option value="{{ item.code }}"{% if item.selected %} selected{% endif %}>{{ item.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="message">{{ self.base.t("consult.message") }}</label>
+      <textarea class="input" id="message" name="message" rows="6" required minlength="10" maxlength="2000" placeholder="{{ self.base.t("consult.messagePlaceholder") }}">{{ message }}</textarea>
+    </div>
+
+    <div class="field">
+      <label class="label" for="contact">{{ self.base.t("consult.contact") }} <span class="optional">({{ self.base.t("common.optional") }})</span></label>
+      <input class="input" id="contact" name="contact" type="text" maxlength="100" value="{{ contact }}" />
+      <p class="hint">{{ self.base.t("consult.contactHint") }}</p>
+    </div>
+
+    <label class="consent">
+      <input type="checkbox" name="consent" value="on"{% if consent %} checked{% endif %} />
+      <span>
+        <span class="strong">{{ self.base.t("consult.consent") }}</span>
+        <span class="fineprint">{{ self.base.t("consult.consentDetail") }}</span>
+      </span>
+    </label>
+
+    <button class="btn btn-primary btn-block" type="submit" data-loading="{{ self.base.t("common.loading") }}">{{ self.base.t("common.submit") }}</button>
+  </form>
+
+  <aside class="stack">
+    <section class="card">
+      <h2 class="card-title">{{ self.base.t("consult.privacyTitle") }}</h2>
+      <p class="muted">{{ self.base.t("consult.privacyBody") }}</p>
+    </section>
+
+    <section class="card card-dark">
+      <h2 class="card-title">{{ self.base.t("consult.hotlines") }}</h2>
+      <p class="fineprint">{{ self.base.t("consult.officialOnly") }}</p>
+      <div class="hotline-list">
+        <a class="hotline hotline-dark" href="tel:1345"><span>1345</span><small>Hi Korea</small></a>
+        <a class="hotline hotline-dark" href="tel:1350"><span>1350</span><small>MOEL</small></a>
+        <a class="hotline hotline-dark" href="tel:119"><span>119</span><small>Emergency</small></a>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<section class="section" aria-labelledby="official-sources">
+  <h2 class="section-title" id="official-sources">{{ self.base.t("common.sources") }}</h2>
+
+  {% if !source_error.is_empty() %}
+  <div class="alert alert-error" role="alert">
+    <p class="alert-title">{{ self.base.t("common.errorTitle") }}</p>
+    <p>{{ source_error }}</p>
+  </div>
+  {% endif %}
+
+  <div class="card-grid">
+    {% for source in sources %}
+    <a class="card source-card" href="{{ source.url }}" target="_blank" rel="noreferrer noopener">
+      <div class="row row-between">
+        <h3>{{ source.name }}</h3>
+        {% if !source.phone.is_empty() %}<span class="code-chip">{{ source.phone }}</span>{% endif %}
+      </div>
+      <p class="muted">{{ source.description }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "2026.12.1",
+  "effectiveFrom": "2025-01-01",
+  "lastVerifiedAt": "2026-12-11",
+  "reviewDueAt": "2027-03-31",
+  "visa": {
+    "code": "D-4",
+    "category": "연수",
+    "names": { "ko": "일반연수", "en": "General Trainee" },
+    "summary": {
+      "ko": "어학연수 등 일반 연수 목적의 체류자격입니다. 원칙적으로 취업할 수 없고, 요건을 갖춘 경우에만 시간제 취업이 가능합니다.",
+      "en": "A status for general training such as language study. Employment is not allowed in principle; part-time work is possible only when requirements are met."
+    },
+    "partTimeAllowed": true,
+    "partTimeRequiresPermit": true,
+    "maxWeeklyHours": 20,
+    "industryPolicy": {
+      "defaultStatus": "restricted",
+      "rules": [
+        { "code": "A05", "status": "conditional", "note": { "ko": "시간제 취업 허가와 어학 요건을 충족해야 합니다.", "en": "A part-time permit and language requirements must be met." } },
+        { "code": "A06", "status": "conditional" }
+      ]
+    },
+    "conditions": [
+      { "ko": "일정 연수 기간 경과 후 시간제 취업 허가를 신청할 수 있습니다.", "en": "You may apply for a part-time permit after a certain training period." },
+      { "ko": "TOPIK 등 어학 요건을 충족해야 합니다.", "en": "Meet language requirements such as TOPIK." },
+      { "ko": "허용 근로시간을 초과할 수 없습니다.", "en": "Do not exceed the permitted working hours." }
+    ],
+    "sources": [
+      { "title": "하이코리아", "url": "https://www.hikorea.go.kr", "checkedAt": "2026-12-11" },
+      { "title": "법무부 출입국·외국인정책본부", "url": "https://www.immigration.go.kr", "checkedAt": "2026-12-11" }
+    ]
+  }
+}

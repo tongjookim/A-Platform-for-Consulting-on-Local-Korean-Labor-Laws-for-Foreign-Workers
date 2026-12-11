@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "2026.12.1",
+  "effectiveFrom": "2025-01-01",
+  "lastVerifiedAt": "2026-12-11",
+  "reviewDueAt": "2027-03-31",
+  "visa": {
+    "code": "E-9",
+    "category": "취업",
+    "names": { "ko": "비전문취업", "en": "Non-professional Employment" },
+    "summary": {
+      "ko": "고용허가제를 통해 입국한 외국인 근로자로, 고용허가서에 기재된 사업장과 업종에서만 취업할 수 있습니다.",
+      "en": "Foreign workers admitted under the Employment Permit System. Work is limited to the workplace and industry stated in the employment permit."
+    },
+    "partTimeAllowed": false,
+    "partTimeRequiresPermit": false,
+    "maxWeeklyHours": 52,
+    "industryPolicy": {
+      "defaultStatus": "restricted",
+      "rules": [
+        { "code": "A01", "status": "allowed" },
+        { "code": "A02", "status": "allowed" },
+        { "code": "A03", "status": "allowed" },
+        { "code": "A04", "status": "allowed" },
+        {
+          "code": "A05",
+          "status": "conditional",
+          "note": {
+            "ko": "음식점 등 일부 서비스 업종은 지방자치단체 고시와 허용 업종 범위에 따라 가능 여부가 달라집니다.",
+            "en": "Some service sectors such as restaurants depend on local government notices and the permitted industry list."
+          }
+        }
+      ]
+    },
+    "conditions": [
+      { "ko": "고용허가서에 기재된 사업장·업종에서만 근무해야 합니다.", "en": "You must work only at the workplace and in the industry stated in the employment permit." },
+      { "ko": "사업장 변경은 원칙적으로 제한되며 법령상 예외 사유가 있어야 합니다.", "en": "Changing workplaces is restricted in principle and requires statutory exceptions." },
+      { "ko": "표준근로계약서를 체결하고 임금·근로조건을 서면으로 확인하세요.", "en": "Sign a standard labor contract and confirm wages and working conditions in writing." },
+      { "ko": "시간제 취업은 원칙적으로 허용되지 않습니다.", "en": "Part-time work is not permitted in principle." }
+    ],
+    "sources": [
+      { "title": "하이코리아", "url": "https://www.hikorea.go.kr", "checkedAt": "2026-12-11" },
+      { "title": "고용노동부 외국인고용허가제", "url": "https://www.moel.go.kr", "checkedAt": "2026-12-11" },
+      { "title": "국가법령정보센터 - 외국인근로자의 고용 등에 관한 법률", "url": "https://www.law.go.kr", "checkedAt": "2026-12-11" }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "home": "Trang chủ",
+    "visa": "Tư cách cư trú",
+    "check": "Kiểm tra việc làm",
+    "deadlines": "Tính thời hạn",
+    "consult": "Tư vấn"
+  },
+  "common": {
+    "language": "Ngôn ngữ",
+    "loading": "Đang tải…",
+    "errorTitle": "Đã xảy ra lỗi",
+    "apiError": "Không thể kết nối máy chủ API. Hãy kiểm tra `npm run dev:api`.",
+    "disclaimer": "Dịch vụ này chỉ cung cấp thông tin và hướng dẫn thủ tục, không thay thế phán quyết pháp lý hay quyết định hành chính. Cơ quan có thẩm quyền quyết định cuối cùng.",
+    "formError": "Vui lòng kiểm tra thông tin đã nhập."
+  },
+  "home": {
+    "eyebrow": "Hỗ trợ lao động nước ngoài và người sử dụng lao động",
+    "title": "Thông tin cư trú và lao động tại một nơi",
+    "description": "Kiểm tra ngành nghề được phép theo tư cách cư trú, tính thời hạn gia hạn và khai báo, và kết nối với tư vấn đa ngôn ngữ chính thức.",
+    "ctaCheck": "Kiểm tra khả năng làm việc",
+    "ctaDeadlines": "Tính thời hạn gia hạn"
+  },
+  "consult": {
+    "title": "Tư vấn lao động đa ngôn ngữ"
+  },
+  "footer": {
+    "note": "Công cụ hướng dẫn cung cấp thông tin."
+  }
+}

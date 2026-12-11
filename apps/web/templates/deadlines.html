@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ self.base.t("deadlines.title") }} · {{ self.base.t("meta.title") }}{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <h1>{{ self.base.t("deadlines.title") }}</h1>
+  <p>{{ self.base.t("deadlines.subtitle") }}</p>
+</header>
+
+<div class="split">
+  <form class="card form" method="post" action="/{{ self.base.lang.code }}/deadlines" data-lock>
+    <div class="field">
+      <label class="label" for="expiry">{{ self.base.t("deadlines.expiry") }}</label>
+      <input class="input" id="expiry" name="expiry" type="date" required value="{{ expiry }}" />
+    </div>
+
+    <div class="field">
+      <label class="label" for="change_date">{{ self.base.t("deadlines.changeDate") }}</label>
+      <input class="input" id="change_date" name="change_date" type="date" value="{{ change_date }}" />
+      <p class="hint">{{ self.base.t("deadlines.changeDateHint") }}</p>
+    </div>
+
+    <button class="btn btn-primary btn-block" type="submit" data-loading="{{ self.base.t("common.loading") }}">{{ self.base.t("deadlines.calculate") }}</button>
+  </form>
+
+  <section class="stack" aria-live="polite">
+    {% for message in errors %}
+    <div class="alert alert-error" role="alert">{{ message }}</div>
+    {% endfor %}
+
+    {% if results.is_empty() && errors.is_empty() %}
+    <div class="placeholder">{{ self.base.t("deadlines.subtitle") }}</div>
+    {% endif %}
+
+    {% for result in results %}
+    <article class="card">
+      <div class="row row-between">
+        <div>
+          <p class="fineprint">{{ self.base.t("deadlines.today") }} {{ result.today }}</p>
+          <h2 class="card-title">{{ self.base.t("deadlines.resultTitle") }}</h2>
+        </div>
+        <span class="{{ result.status_class }}">{{ result.status_label }}</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-box">
+          <span class="stat-label">{{ self.base.t("deadlines.daysRemaining") }}</span>
+          <span class="stat-value">{{ result.days_remaining }}<small>{{ self.base.t("deadlines.days") }}</small></span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">{{ self.base.t("deadlines.extensionWindow") }}</span>
+          <span class="stat-range">{{ result.apply_from }} ~ {{ result.apply_by }}</span>
+        </div>
+      </div>
+
+      {% for report in result.reports %}
+      <div class="report-box">
+        <div class="row row-between">
+          <h3>{{ self.base.t("deadlines.reportTitle") }}</h3>
+          <span class="{{ report.status_class }}">{{ report.status_label }}</span>
+        </div>
+        <dl class="report-grid">
+          <div>
+            <dt>{{ self.base.t("deadlines.reportDeadline") }}</dt>
+            <dd>{{ report.deadline }}</dd>
+          </div>
+          <div>
+            <dt>{{ self.base.t("deadlines.reportDaysLeft") }}</dt>
+            <dd>{{ report.days_left }} {{ self.base.t("deadlines.days") }}</dd>
+          </div>
+        </dl>
+      </div>
+      {% endfor %}
+
+      <h3 class="subhead">{{ self.base.t("deadlines.checkpoints") }}</h3>
+      <ol class="checkpoint-list">
+        {% for checkpoint in result.checkpoints %}
+        <li>
+          <span class="checkpoint-date {{ checkpoint.class }}">{{ checkpoint.date }}</span>
+          <span>{{ checkpoint.message }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+
+      <p class="fineprint">{{ result.disclaimer }}</p>
+    </article>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

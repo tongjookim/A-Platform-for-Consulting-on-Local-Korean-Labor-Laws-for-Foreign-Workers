@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "2026.12.1",
+  "effectiveFrom": "2025-01-01",
+  "lastVerifiedAt": "2026-12-11",
+  "reviewDueAt": "2027-03-31",
+  "visa": {
+    "code": "F-5",
+    "category": "영주",
+    "names": { "ko": "영주", "en": "Permanent Residence" },
+    "summary": {
+      "ko": "영주권을 가진 외국인으로, 법령상 제한 직종을 제외하고 취업에 제한이 없습니다.",
+      "en": "Permanent residents may work without restriction, except for occupations restricted by law."
+    },
+    "partTimeAllowed": true,
+    "partTimeRequiresPermit": false,
+    "maxWeeklyHours": 52,
+    "industryPolicy": {
+      "defaultStatus": "allowed",
+      "rules": [
+        { "code": "A18", "status": "restricted", "note": { "ko": "공공행정·국방 분야는 원칙적으로 제한됩니다.", "en": "Public administration and defense are restricted in principle." } }
+      ]
+    },
+    "conditions": [
+      { "ko": "영주 자격 유지 요건(국내 거주 등)을 확인하세요.", "en": "Check the requirements to maintain permanent residence, such as domestic residence." },
+      { "ko": "법령상 취업 제한 직종만 피하면 됩니다.", "en": "Only occupations restricted by law are excluded." }
+    ],
+    "sources": [
+      { "title": "하이코리아", "url": "https://www.hikorea.go.kr", "checkedAt": "2026-12-11" },
+      { "title": "국가법령정보센터 - 출입국관리법", "url": "https://www.law.go.kr", "checkedAt": "2026-12-11" }
+    ]
+  }
+}

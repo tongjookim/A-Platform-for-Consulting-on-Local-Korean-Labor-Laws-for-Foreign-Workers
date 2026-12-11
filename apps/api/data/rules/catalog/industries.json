@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-11",
+  "note": "업종 코드는 안내용 단순 분류입니다. 실제 판단은 한국표준산업분류(KSIC)와 관할 기관 확인이 필요합니다.",
+  "industries": [
+    { "code": "A01", "names": { "ko": "제조업", "en": "Manufacturing" } },
+    { "code": "A02", "names": { "ko": "건설업", "en": "Construction" } },
+    { "code": "A03", "names": { "ko": "농업·축산업", "en": "Agriculture & livestock" } },
+    { "code": "A04", "names": { "ko": "어업", "en": "Fishing" } },
+    { "code": "A05", "names": { "ko": "음식점·서비스업", "en": "Food service" } },
+    { "code": "A06", "names": { "ko": "도소매업", "en": "Retail & wholesale" } },
+    { "code": "A07", "names": { "ko": "숙박업", "en": "Accommodation" } },
+    { "code": "A08", "names": { "ko": "운수·물류업", "en": "Transport & logistics" } },
+    { "code": "A09", "names": { "ko": "정보통신업", "en": "Information technology" } },
+    { "code": "A10", "names": { "ko": "전문·과학·기술 서비스", "en": "Professional services" } },
+    { "code": "A11", "names": { "ko": "교육 서비스", "en": "Education" } },
+    { "code": "A12", "names": { "ko": "보건·의료·사회복지", "en": "Health & social care" } },
+    { "code": "A13", "names": { "ko": "금융·보험업", "en": "Finance & insurance" } },
+    { "code": "A14", "names": { "ko": "부동산업", "en": "Real estate" } },
+    { "code": "A15", "names": { "ko": "가사·돌봄 서비스", "en": "Domestic & care work" } },
+    { "code": "A16", "names": { "ko": "예술·스포츠·여가", "en": "Arts, sports & leisure" } },
+    { "code": "A17", "names": { "ko": "연구·개발", "en": "Research & development" } },
+    { "code": "A18", "names": { "ko": "공공행정·국방", "en": "Public administration" } },
+    { "code": "A19", "names": { "ko": "광업", "en": "Mining" } },
+    { "code": "A20", "names": { "ko": "단순 노무·기타", "en": "General labor & other" } }
+  ]
+}
